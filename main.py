@@ -15,6 +15,8 @@ LINE = (
 
 
 def main(argv):
+    if len(LINE) != 121:
+        raise SystemExit(f"entry length must be 121 chars, got {len(LINE)}")
     # Output path: first CLI argument, else ENTRY_OUTPUT env var,
     # else the grader default.
     out_path = argv[1] if len(argv) > 1 else os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
